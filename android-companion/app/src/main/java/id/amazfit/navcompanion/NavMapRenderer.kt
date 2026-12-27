@@ -161,10 +161,12 @@ object NavMapRenderer {
         val cartoSub = cartoHosts[(wrappedX + y) and 3]
         val now = System.currentTimeMillis()
         val candidates = mutableListOf<Pair<String, Boolean>>()
+        // Carto Voyager first: softer cartography that sits with the ivory UI.
+        // OSM Mapnik stays as fallback (and its block backoff still applies).
+        candidates.add("https://$cartoSub.basemaps.cartocdn.com/rastertiles/voyager/$z/$wrappedX/$y.png" to false)
         if (now >= osmBlockedUntilMs.get()) {
             candidates.add("https://tile.openstreetmap.org/$z/$wrappedX/$y.png" to true)
         }
-        candidates.add("https://$cartoSub.basemaps.cartocdn.com/rastertiles/voyager/$z/$wrappedX/$y.png" to false)
         candidates.add("https://tile.openstreetmap.de/$z/$wrappedX/$y.png" to false)
         candidates.add("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/$z/$y/$wrappedX" to false)
 

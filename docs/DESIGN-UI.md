@@ -28,3 +28,21 @@ Patokan mutu hierarki peta-pertama: Garmin Edge / Kurviger / OsmAnd (belajar hie
 - Target sentuh ≥44dp dan `contentDescription` di semua tombol ikon — dipakai di jalan, bukan di meja.
 - Layar laporan 3D dan studio share memakai sistem yang sama; viewport 3D tetap gelap karena itu adegan render, bukan panel UI.
 - Renderer peta jam hanya diganti warna neonnya ke hijau lembut/oranye — layar jam kecil butuh kontras, bukan identitas baru.
+
+## Pass 2 — pendalaman (5.4.0)
+
+Pengguna menilai pass 1 masih kurang, jadi pass 2 mengubah struktur, bukan sekadar warna.
+
+- Idle jadi sheet sungguhan ("Mau ke mana hari ini?") dengan tile Rumah/Kantor/Favorit berdisc tint hijau/olive/oranye dan sublabel nama simpanan — tempat memulai perjalanan harus terasa seperti tempat, bukan pill status.
+- Chip tempat di bar atas dihapus duplikasinya (ID dipertahankan untuk wiring); bar atas kini hanya GPX/Rekam/Laporan — satu rumah untuk tiap aksi.
+- Baris POI "Di sekitar sini" (SPBU/Masjid/Kafe/Bengkel/Klinik) langsung mencari kategori itu — satu ketuk lebih sedikit daripada dialog pemilih.
+- Motif topografi + garis rute oranye sebagai identitas, dipakai hemat di header idle, pratinjau, laporan, dan studio — satu motif diulang dengan kendali, bukan dekorasi di mana-mana.
+- Mawar kompas kecil di header idle — penanda arah sebagai tanda tangan produk navigasi.
+- Motion bertujuan: sheet naik dengan overshoot pegas 340ms, banner turun, saran pencarian meluncur, kontrol kanan masuk berurutan, tekan mengecil 0,97 lalu memantul — semua mati bila animator scale sistem 0.
+- HUD navigasi: trek progres belokan oranye di banner dan instrumen kecepatan angka besar tabular — data yang sudah dihitung mesin navigasi, bukan angka pajangan.
+- Pratinjau rute: blok statistik Durasi/Jarak/Tiba berikon tint, ringkasan 24sp — angka dibaca sebagai instrumen, bukan kalimat.
+- Tile peta Carto Voyager jadi pilihan pertama (OSM Mapnik cadangan) — kartografi lebih lembut menyatu dengan UI ivory; cache tile lama tetap dipakai apa adanya.
+- Penanda awal hijau, tujuan oranye, waypoint olive, semua disc bering ivory — bahasa penanda yang sama dengan tile.
+- Ikon lemah (motor, sepeda, jalan, bus, gunung, SPBU) digambar ulang lebih geometris; ikon baru masjid/kafe/bengkel/medis/jam/cuaca/bendera/mawar kompas satu gaya garis 2dp.
+- Dialog mewarisi sudut 24dp lewat shapeAppearanceMediumComponent — dialog bagian dari produk, bukan sisipan sistem.
+- Angka memakai tabular figures (tnum) — angka instrumen tidak bergeser saat berubah.

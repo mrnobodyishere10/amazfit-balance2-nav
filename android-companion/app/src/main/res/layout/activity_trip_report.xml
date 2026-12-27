@@ -157,10 +157,22 @@
         android:paddingTop="12dp"
         android:paddingBottom="12dp">
 
-        <!-- Title + Edit hint -->
+        <!-- Title + Edit hint over topographic motif -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:src="@drawable/ic_topo_motif"
+                android:scaleType="centerCrop"
+                android:alpha="0.75"
+                android:contentDescription="@null" />
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="58dp"
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
@@ -177,7 +189,7 @@
                     android:text="Touring Puncak Bromo"
                     android:textColor="@color/ink"
                     android:textSize="20sp"
-                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"
                     android:maxLines="1"
                     android:ellipsize="end" />
 
@@ -205,6 +217,7 @@
                 android:textSize="11sp"
                 android:background="@drawable/bg_pill_dark" />
         </LinearLayout>
+        </FrameLayout>
 
         <!-- 3 Interactive Tabs -->
         <LinearLayout
@@ -317,7 +330,8 @@
                                 android:text="18.4 km"
                                 android:textColor="@color/ink"
                                 android:textSize="17sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"                     android:fontFeatureSettings="tnum"
+                />
                         </LinearLayout>
 
                         <LinearLayout
@@ -346,7 +360,8 @@
                                 android:text="+842 m"
                                 android:textColor="@color/signal_deep"
                                 android:textSize="17sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"                     android:fontFeatureSettings="tnum"
+                />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -381,7 +396,8 @@
                                 android:text="47m 12s"
                                 android:textColor="@color/ink"
                                 android:textSize="17sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"                     android:fontFeatureSettings="tnum"
+                />
                         </LinearLayout>
 
                         <LinearLayout
@@ -410,7 +426,8 @@
                                 android:text="68 km/j"
                                 android:textColor="@color/route_green"
                                 android:textSize="17sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"                     android:fontFeatureSettings="tnum"
+                />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>

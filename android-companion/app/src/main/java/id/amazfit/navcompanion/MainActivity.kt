@@ -24,6 +24,10 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
+import android.view.MotionEvent
+import android.view.animation.DecelerateInterpolator
+import android.view.animation.OvershootInterpolator
 import android.speech.tts.TextToSpeech
 import android.text.Editable
 import android.text.TextWatcher
@@ -131,6 +135,14 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
     private lateinit var tvActiveEta: TextView
     private lateinit var tvActiveMeta: TextView
     private lateinit var btnHeadingBack: Button
+    private lateinit var turnProgressBar: ProgressBar
+    private lateinit var tvSpeedValue: TextView
+    private lateinit var tvStatTime: TextView
+    private lateinit var tvStatDist: TextView
+    private lateinit var tvStatArrival: TextView
+    private lateinit var tvTileHomeSub: TextView
+    private lateinit var tvTileWorkSub: TextView
+    private lateinit var tvTileFavsSub: TextView
 
     private lateinit var locationManager: LocationManager
     private var sensorManager: SensorManager? = null
@@ -235,6 +247,7 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
     private val waypointMarkers = mutableListOf<Marker>()
     private var userMarker: Marker? = null
     private var destMarker: Marker? = null
+    private var startMarker: Marker? = null
 
     private val suggestions = mutableListOf<PlaceSuggestion>()
     private lateinit var suggestionAdapter: SuggestionAdapter
@@ -310,7 +323,9 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         setupQuickPlaces()
         setupVehicleControls()
         setupActionButtons()
+        setupIdleSheet()
         updateCompassLockUI()
+        playEntranceMotion()
 
         tts = TextToSpeech(this, this)
 
@@ -366,6 +381,129 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         tvActiveEta = findViewById(R.id.tvActiveEta)
         tvActiveMeta = findViewById(R.id.tvActiveMeta)
         btnHeadingBack = findViewById(R.id.btnHeadingBack)
+        turnProgressBar = findViewById(R.id.turnProgressBar)
+        tvSpeedValue = findViewById(R.id.tvSpeedValue)
+        tvStatTime = findViewById(R.id.tvStatTime)
+        tvStatDist = findViewById(R.id.tvStatDist)
+        tvStatArrival = findViewById(R.id.tvStatArrival)
+        tvTileHomeSub = findViewById(R.id.tvTileHomeSub)
+        tvTileWorkSub = findViewById(R.id.tvTileWorkSub)
+        tvTileFavsSub = findViewById(R.id.tvTileFavsSub)
+    }
+
+
+    // ---- Pass 2 motion + idle sheet (UI only) ----
+    private fun animationsEnabled(): Boolean = try {
+        Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
+    } catch (_: Exception) { true }
+
+    /** Sheet enters from below with a spring-like overshoot; purpose: show where it came from. */
+    private fun showSheet(view: View) {
+        if (view.visibility == View.VISIBLE) return
+        view.visibility = View.VISIBLE
+        if (!animationsEnabled()) return
+        view.post {
+            val h = if (view.height > 0) view.height.toFloat() else dp(220).toFloat()
+            view.translationY = h * 0.55f
+            view.alpha = 0f
+            view.animate().translationY(0f).alpha(1f).setDuration(340)
+                .setInterpolator(OvershootInterpolator(0.9f)).start()
+        }
+    }
+
+    private fun hideSheet(view: View) {
+        if (view.visibility != View.VISIBLE) { view.visibility = View.GONE; return }
+        if (!animationsEnabled()) { view.visibility = View.GONE; return }
+        view.animate().translationY(dp(36).toFloat()).alpha(0f).setDuration(170)
+            .setInterpolator(DecelerateInterpolator())
+            .withEndAction { view.visibility = View.GONE; view.translationY = 0f; view.alpha = 1f }
+            .start()
+    }
+
+    private fun showBanner(view: View) {
+        if (view.visibility == View.VISIBLE) return
+        view.visibility = View.VISIBLE
+        if (!animationsEnabled()) return
+        view.post {
+            view.translationY = -dp(28).toFloat(); view.alpha = 0f
+            view.animate().translationY(0f).alpha(1f).setDuration(300)
+                .setInterpolator(OvershootInterpolator(0.7f)).start()
+        }
+    }
+
+    private fun showSuggestions() {
+        if (lvSuggestions.visibility == View.VISIBLE) return
+        lvSuggestions.visibility = View.VISIBLE
+        if (!animationsEnabled()) return
+        lvSuggestions.translationY = -dp(10).toFloat(); lvSuggestions.alpha = 0f
+        lvSuggestions.animate().translationY(0f).alpha(1f).setDuration(200)
+            .setInterpolator(DecelerateInterpolator()).start()
+    }
+
+    /** Press feedback: slight scale down on touch, spring back on release. */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun pressFeedback(vararg views: View) {
+        for (v in views) {
+            v.setOnTouchListener { view, event ->
+                if (animationsEnabled()) {
+                    when (event.actionMasked) {
+                        MotionEvent.ACTION_DOWN -> view.animate().scaleX(0.97f).scaleY(0.97f).setDuration(90).start()
+                        MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                            view.animate().scaleX(1f).scaleY(1f).setDuration(180)
+                                .setInterpolator(OvershootInterpolator(2.2f)).start()
+                    }
+                }
+                false
+            }
+        }
+    }
+
+    private fun playEntranceMotion() {
+        if (!animationsEnabled()) return
+        val right = findViewById<LinearLayout>(R.id.rightControls)
+        right.post {
+            for (i in 0 until right.childCount) {
+                val child = right.getChildAt(i)
+                child.alpha = 0f; child.translationX = dp(18).toFloat()
+                child.animate().alpha(1f).translationX(0f).setStartDelay(70L * i)
+                    .setDuration(260).setInterpolator(DecelerateInterpolator()).start()
+            }
+        }
+        idleBottomBar.post {
+            idleBottomBar.translationY = dp(60).toFloat(); idleBottomBar.alpha = 0f
+            idleBottomBar.animate().translationY(0f).alpha(1f).setDuration(380)
+                .setInterpolator(OvershootInterpolator(0.8f)).start()
+        }
+    }
+
+    private fun setupIdleSheet() {
+        val tileHome = findViewById<View>(R.id.tileHome)
+        val tileWork = findViewById<View>(R.id.tileWork)
+        val tileFavs = findViewById<View>(R.id.tileFavs)
+        tileHome.setOnClickListener { btnQuickHome.performClick() }
+        tileHome.setOnLongClickListener { btnQuickHome.performLongClick() }
+        tileWork.setOnClickListener { btnQuickWork.performClick() }
+        tileWork.setOnLongClickListener { btnQuickWork.performLongClick() }
+        tileFavs.setOnClickListener { btnQuickFavs.performClick() }
+        val poiPairs = listOf(
+            R.id.poiFuel to PoiCategory.FUEL,
+            R.id.poiMosque to PoiCategory.MOSQUE,
+            R.id.poiCafe to PoiCategory.CAFE,
+            R.id.poiWorkshop to PoiCategory.WORKSHOP,
+            R.id.poiClinic to PoiCategory.CLINIC
+        )
+        val poiViews = poiPairs.map { (id, cat) ->
+            findViewById<View>(id).also { v -> v.setOnClickListener { searchPoiCategory(cat, addAsViaStop = false) } }
+        }
+        pressFeedback(
+            tileHome, tileWork, tileFavs, *poiViews.toTypedArray(),
+            btnImportGpx, btnRecordTrip, btnTripHistory,
+            chipCar, chipMotor, chipBike, chipWalk, chipHike, chipBus,
+            btnAddStop, btnExportGpx,
+            findViewById(R.id.btnStartNav), findViewById(R.id.btnDownloadRouteOffline),
+            findViewById(R.id.btnShowSteps), btnHeadingBack,
+            findViewById(R.id.btnStopNav), findViewById(R.id.btnSearchAction)
+        )
     }
 
     private fun setupMap() {
@@ -436,6 +574,19 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         return BitmapDrawable(resources, bmp)
     }
 
+    private fun createPinDiscDrawable(colorHex: String): BitmapDrawable {
+        val sz = dp(30)
+        val bmp = Bitmap.createBitmap(sz, sz, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val r = sz / 2f
+        c.drawCircle(r, r, r * 0.92f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
+        c.drawCircle(r, r, r * 0.72f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor(colorHex)
+        })
+        c.drawCircle(r, r, r * 0.26f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
+        return BitmapDrawable(resources, bmp)
+    }
+
     private fun applyMapTheme() {
         val overlay = mapView.overlayManager.tilesOverlay
         if (darkMapMode) {
@@ -466,6 +617,10 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         }
 
         etSearch.setOnFocusChangeListener { _, hasFocus ->
+            searchCard.setBackgroundResource(
+                if (hasFocus) R.drawable.bg_search_bar_focused else R.drawable.bg_search_bar
+            )
+            searchCard.elevation = if (hasFocus) dp(10).toFloat() else dp(6).toFloat()
             if (hasFocus && etSearch.text.isNullOrBlank()) {
                 showRecentSearches()
             }
@@ -688,8 +843,8 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
                 updateSaveStarUI()
                 previewRoutes = listOf(enriched)
                 selectedRouteIdx = 0
-                idleBottomBar.visibility = View.GONE
-                routePreviewSheet.visibility = View.VISIBLE
+                hideSheet(idleBottomBar)
+                showSheet(routePreviewSheet)
                 renderPreviewRoutesOnMap()
                 updatePreviewSummaryUI()
                 fetchAndShowDestinationWeather(enriched.geometry.last())
@@ -705,7 +860,13 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         AlertDialog.Builder(this)
             .setTitle(if (addAsViaStop) "Tambah Titik Singgah dari POI" else "Cari POI Terdekat (3.5 km)")
             .setItems(labels) { _, which ->
-                val cat = categories[which]
+                searchPoiCategory(categories[which], addAsViaStop)
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    private fun searchPoiCategory(cat: PoiCategory, addAsViaStop: Boolean) {
                 val searchCenter = if (addAsViaStop && previewDest != null) {
                     GeoPoint(
                         (currentLocation.latitude + previewDest!!.latitude) / 2.0,
@@ -741,9 +902,6 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
                             .show()
                     }
                 }
-            }
-            .setNegativeButton("Batal", null)
-            .show()
     }
 
     private fun showMultiStopDialog() {
@@ -917,6 +1075,11 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         btnQuickHome.text = if (home != null) "Rumah ✓" else "Rumah"
         btnQuickWork.text = if (work != null) "Kantor ✓" else "Kantor"
         btnQuickFavs.text = if (favCount > 0) "Favorit ($favCount)" else "Favorit"
+        if (::tvTileHomeSub.isInitialized) {
+            tvTileHomeSub.text = home?.name ?: "Ketuk untuk atur"
+            tvTileWorkSub.text = work?.name ?: "Ketuk untuk atur"
+            tvTileFavsSub.text = if (favCount > 0) "$favCount tempat tersimpan" else "Belum ada simpanan"
+        }
     }
 
     private fun promptSetHomeOrWork(isHome: Boolean) {
@@ -1469,7 +1632,7 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
                 suggestions.clear()
                 suggestions.addAll(list)
                 suggestionAdapter.notifyDataSetChanged()
-                lvSuggestions.visibility = if (suggestions.isNotEmpty()) View.VISIBLE else View.GONE
+                if (suggestions.isNotEmpty()) showSuggestions() else lvSuggestions.visibility = View.GONE
             }
         }
     }
@@ -1516,8 +1679,8 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         tvPreviewSummary.text = "Menghitung rute (${selectedMode.label})..."
         tvPreviewNote.text = if (selectedMode == VehicleMode.MOTORCYCLE) "Menghindari jalan tol otomatis" else "Mencari rute terbaik..."
         altRoutesContainer.removeAllViews()
-        idleBottomBar.visibility = View.GONE
-        routePreviewSheet.visibility = View.VISIBLE
+        hideSheet(idleBottomBar)
+        showSheet(routePreviewSheet)
         recalculatePreviewRoute()
         fetchAndShowDestinationWeather(dest)
     }
@@ -1605,7 +1768,8 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
                 val m = Marker(mapView).apply {
                     position = wp.location
                     title = if (!wp.elevationM.isNaN()) "${wp.name} (${wp.elevationM.roundToInt()} m)" else wp.name
-                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+                    icon = createPinDiscDrawable("#66794A")
+                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
                 }
                 waypointMarkers.add(m)
                 mapView.overlays.add(m)
@@ -1621,9 +1785,20 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         destMarker = Marker(mapView).apply {
             position = dest
             title = previewLabel
-            setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+            icon = createPinDiscDrawable("#D94F14")
+            setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
         }
         mapView.overlays.add(destMarker)
+        startMarker?.let { mapView.overlays.remove(it) }
+        previewRoutes.getOrNull(selectedRouteIdx)?.geometry?.firstOrNull()?.let { start ->
+            startMarker = Marker(mapView).apply {
+                position = start
+                title = "Titik awal"
+                icon = createPinDiscDrawable("#0E5B43")
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+            }
+            mapView.overlays.add(startMarker)
+        }
         mapView.invalidate()
     }
 
@@ -1634,7 +1809,10 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         val arrivalStr = formatArrivalClock(route.totalDurationSeconds)
         val elevInfo = GpxAndElevationManager.computeElevationAhead(route, 0)
         val climbSuffix = if (elevInfo.hasElevation && elevInfo.climbAheadM > 5) "  •  ↑${elevInfo.climbAheadM}m" else ""
-        tvPreviewSummary.text = "$etaStr  •  $distStr$climbSuffix  (Tiba $arrivalStr)"
+        tvPreviewSummary.text = "$etaStr  •  $distStr$climbSuffix"
+        tvStatTime.text = etaStr
+        tvStatDist.text = distStr
+        tvStatArrival.text = arrivalStr
 
         val modeHint = when (route.mode) {
             VehicleMode.MOTORCYCLE -> "Rute Motor (Bebas Tol)"
@@ -1651,9 +1829,11 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         if (previewRoutes.size > 1) {
             previewRoutes.forEachIndexed { idx, r ->
                 val chip = TextView(this).apply {
-                    text = "Rute ${idx + 1} (${formatDuration(r.totalDurationSeconds)})"
-                    textSize = 12f
-                    setPadding(dp(12), dp(8), dp(12), dp(8))
+                    text = "Rute ${idx + 1} • ${formatDuration(r.totalDurationSeconds)}"
+                    textSize = 12.5f
+                    gravity = android.view.Gravity.CENTER
+                    minHeight = dp(44)
+                    setPadding(dp(14), dp(10), dp(14), dp(10))
                     val isSel = idx == selectedRouteIdx
                     setBackgroundResource(if (isSel) R.drawable.bg_chip_active_ripple else R.drawable.bg_chip_idle_ripple)
                     setTextColor(if (isSel) Color.parseColor("#FFFBF2") else Color.parseColor("#1B2420"))
@@ -1661,7 +1841,7 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
                         LinearLayout.LayoutParams.WRAP_CONTENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
                     )
-                    if (idx > 0) lp.marginStart = dp(6)
+                    if (idx > 0) lp.marginStart = dp(8)
                     layoutParams = lp
                     setOnClickListener {
                         selectedRouteIdx = idx
@@ -1685,8 +1865,8 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         destMarker?.let { mapView.overlays.remove(it) }
         destMarker = null
         mapView.invalidate()
-        routePreviewSheet.visibility = View.GONE
-        idleBottomBar.visibility = View.VISIBLE
+        hideSheet(routePreviewSheet)
+        showSheet(idleBottomBar)
     }
 
     private fun startActiveNavigation() {
@@ -1720,10 +1900,10 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
         searchCard.visibility = View.GONE
         quickPlacesBar.visibility = View.GONE
         lvSuggestions.visibility = View.GONE
-        routePreviewSheet.visibility = View.GONE
-        idleBottomBar.visibility = View.GONE
-        navTopBanner.visibility = View.VISIBLE
-        activeNavBottomBar.visibility = View.VISIBLE
+        hideSheet(routePreviewSheet)
+        hideSheet(idleBottomBar)
+        showBanner(navTopBanner)
+        showSheet(activeNavBottomBar)
 
         renderPreviewRoutesOnMap()
         mapView.controller.setZoom(17.5)
@@ -1805,11 +1985,11 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
 
         navTopBanner.visibility = View.GONE
         tvPhoneSpeedLimit.visibility = View.GONE
-        activeNavBottomBar.visibility = View.GONE
+        hideSheet(activeNavBottomBar)
         routePreviewSheet.visibility = View.GONE
         searchCard.visibility = View.VISIBLE
         quickPlacesBar.visibility = View.VISIBLE
-        idleBottomBar.visibility = View.VISIBLE
+        showSheet(idleBottomBar)
 
         pushPayload(active = false, forceMapRender = true)
         NavForegroundService.stop(this)
@@ -1818,6 +1998,8 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
     }
 
     private fun clearRouteOverlays() {
+        startMarker?.let { mapView.overlays.remove(it) }
+        startMarker = null
         for (line in routeLines) {
             mapView.overlays.remove(line)
         }
@@ -2140,6 +2322,11 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
                 if (isHeadingBackMode && elevInfo.descentAheadM > elevInfo.climbAheadM) " • ↓${elevInfo.descentAheadM}m"
                 else " • ↑${elevInfo.climbAheadM}m"
             } else ""
+            turnProgressBar.setProgress(turnProgress.toInt().coerceIn(0, 100), true)
+            tvSpeedValue.text = currentSpeedKmh.toString()
+            tvSpeedValue.setTextColor(
+                if (overspeed) Color.parseColor("#C62828") else Color.parseColor("#1B2420")
+            )
             tvActiveEta.text = "${formatDuration(remainingTime)} (${formatDistance(remainingDist)})$climbTag"
             val watchLabel = when {
                 NavLocalServer.isWatchConnected() && HuaweiWearBridge.isConnected() -> "Zepp+Huawei ✓"
@@ -2149,7 +2336,7 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
             }
             val speedWarn = if (overspeed) "Terlalu cepat • " else ""
             val batTag = if (autoScreenOff) " • Hemat baterai" else ""
-            tvActiveMeta.text = "${speedWarn}Tiba $arrivalStr • $currentSpeedKmh km/j • ${route.mode.shortLabel}$batTag • $watchLabel"
+            tvActiveMeta.text = "${speedWarn}Tiba $arrivalStr • ${route.mode.shortLabel}$batTag • $watchLabel"
             tvActiveMeta.setTextColor(
                 if (overspeed) Color.parseColor("#C62828") else Color.parseColor("#5C6B62")
             )
@@ -2440,7 +2627,7 @@ class MainActivity : AppCompatActivity(), LocationListener, SensorEventListener,
             )
         }
         suggestionAdapter.notifyDataSetChanged()
-        lvSuggestions.visibility = if (suggestions.isNotEmpty()) View.VISIBLE else View.GONE
+        if (suggestions.isNotEmpty()) showSuggestions() else lvSuggestions.visibility = View.GONE
     }
 
     private fun saveRecentPlace(item: PlaceSuggestion) {

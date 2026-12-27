@@ -5,13 +5,12 @@
     android:layout_height="match_parent"
     android:background="@color/ivory_warm">
 
-    <!-- FULL-SCREEN INTERACTIVE MAP (backed by shared offline cache) -->
     <org.osmdroid.views.MapView
         android:id="@+id/mapView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- TOP OVERLAY CONTAINER -->
+    <!-- TOP OVERLAY -->
     <LinearLayout
         android:id="@+id/topOverlay"
         android:layout_width="match_parent"
@@ -21,7 +20,6 @@
         android:paddingHorizontal="12dp"
         android:paddingTop="8dp">
 
-        <!-- 1. FLOATING SEARCH BAR: the one focal element on idle -->
         <LinearLayout
             android:id="@+id/searchCard"
             android:layout_width="match_parent"
@@ -90,13 +88,16 @@
                 android:id="@+id/lvSuggestions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:maxHeight="250dp"
+                android:maxHeight="280dp"
                 android:divider="@color/hairline"
                 android:dividerHeight="1dp"
+                android:paddingHorizontal="6dp"
+                android:clipToPadding="false"
                 android:visibility="gone" />
         </LinearLayout>
 
-        <!-- 1b. QUICK SHORTCUTS (Rumah / Kantor / Favorit / GPX / POI / Rekam / Laporan) -->
+        <!-- Quick actions that are not places: GPX / Rekam / Laporan.
+             Rumah/Kantor/Favorit/POI live in the idle sheet now; their IDs stay for wiring. -->
         <HorizontalScrollView
             android:id="@+id/quickPlacesBar"
             android:layout_width="match_parent"
@@ -120,56 +121,52 @@
                     android:drawableStart="@drawable/ic_home"
                     android:drawableTint="@color/route_green"
                     android:background="@drawable/bg_chip_idle_ripple"
-                    android:elevation="3dp" />
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/btnQuickWork"
                     style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
                     android:paddingHorizontal="14dp"
                     android:text="Kantor"
                     android:drawableStart="@drawable/ic_work"
                     android:drawableTint="@color/route_green"
                     android:background="@drawable/bg_chip_idle_ripple"
-                    android:elevation="3dp" />
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/btnQuickFavs"
                     style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
                     android:paddingHorizontal="14dp"
                     android:text="Favorit"
                     android:drawableStart="@drawable/ic_star_outline"
                     android:drawableTint="@color/route_green"
                     android:background="@drawable/bg_chip_idle_ripple"
-                    android:elevation="3dp" />
-
-                <TextView
-                    android:id="@+id/btnImportGpx"
-                    style="@style/AmazfitText_Chip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:paddingHorizontal="14dp"
-                    android:text="GPX"
-                    android:drawableStart="@drawable/ic_route"
-                    android:drawableTint="@color/route_green"
-                    android:background="@drawable/bg_chip_idle_ripple"
-                    android:elevation="3dp" />
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/btnQuickPoi"
                     style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
                     android:paddingHorizontal="14dp"
                     android:text="POI"
                     android:drawableStart="@drawable/ic_fuel"
+                    android:drawableTint="@color/route_green"
+                    android:background="@drawable/bg_chip_idle_ripple"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btnImportGpx"
+                    style="@style/AmazfitText_Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:paddingHorizontal="14dp"
+                    android:text="Impor GPX"
+                    android:drawableStart="@drawable/ic_route"
                     android:drawableTint="@color/route_green"
                     android:background="@drawable/bg_chip_idle_ripple"
                     android:elevation="3dp" />
@@ -203,84 +200,104 @@
             </LinearLayout>
         </HorizontalScrollView>
 
-        <!-- 2. ACTIVE NAVIGATION TURN BANNER -->
+        <!-- ACTIVE NAVIGATION TURN BANNER + turn progress track -->
         <LinearLayout
             android:id="@+id/navTopBanner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="16dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="12dp"
             android:background="@drawable/bg_nav_banner"
             android:elevation="8dp"
             android:visibility="gone">
 
-            <TextView
-                android:id="@+id/tvNavArrow"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:gravity="center"
-                android:text="↑"
-                android:textColor="@color/ivory"
-                android:textSize="32sp"
-                android:fontFamily="sans-serif-medium"
-                android:background="@drawable/bg_arrow_disc" />
-
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="14dp"
-                android:orientation="vertical">
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
                 <TextView
-                    android:id="@+id/tvNavDistance"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="120 m"
+                    android:id="@+id/tvNavArrow"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:gravity="center"
+                    android:text="↑"
                     android:textColor="@color/ivory"
-                    android:textSize="27sp"
-                    android:fontFamily="sans-serif-medium" />
+                    android:textSize="32sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:background="@drawable/bg_arrow_disc" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvNavDistance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="120 m"
+                        android:textColor="@color/ivory"
+                        android:textSize="28sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:fontFeatureSettings="tnum" />
+
+                    <TextView
+                        android:id="@+id/tvNavInstruction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:text="Belok kanan ke Jl. Sudirman"
+                        android:textColor="@color/on_green_dim"
+                        android:textSize="14.5sp"
+                        android:maxLines="2"
+                        android:ellipsize="end" />
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/tvNavInstruction"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:text="Belok kanan ke Jl. Sudirman"
-                    android:textColor="@color/on_green_dim"
-                    android:textSize="14.5sp"
-                    android:maxLines="2"
-                    android:ellipsize="end" />
+                    android:id="@+id/tvPhoneSpeedLimit"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:gravity="center"
+                    android:text="60"
+                    android:textColor="@color/ink"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:fontFeatureSettings="tnum"
+                    android:background="@drawable/bg_speed_sign"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/btnVoiceToggle"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_volume"
+                    android:tint="@color/ivory"
+                    android:background="@drawable/bg_icon_circle_on_green"
+                    android:contentDescription="Suara navigasi" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvPhoneSpeedLimit"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="8dp"
-                android:gravity="center"
-                android:text="60"
-                android:textColor="@color/ink"
-                android:textSize="16sp"
-                android:fontFamily="sans-serif-medium"
-                android:background="@drawable/bg_speed_sign"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/btnVoiceToggle"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="8dp"
-                android:padding="13dp"
-                android:src="@drawable/ic_volume"
-                android:tint="@color/ivory"
-                android:background="@drawable/bg_icon_circle_on_green"
-                android:contentDescription="Suara navigasi" />
+            <ProgressBar
+                android:id="@+id/turnProgressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="12dp"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/bg_turn_progress" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- RIGHT FLOATING MAP CONTROLS: one ivory instrument stack -->
+    <!-- RIGHT MAP CONTROLS -->
     <LinearLayout
         android:id="@+id/rightControls"
         android:layout_width="wrap_content"
@@ -302,11 +319,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Mode peta gelap atau terang" />
 
-        <View
-            android:layout_width="28dp"
-            android:layout_height="1dp"
-            android:layout_gravity="center_horizontal"
-            android:background="@color/hairline" />
+        <View android:layout_width="28dp" android:layout_height="1dp" android:layout_gravity="center_horizontal" android:background="@color/hairline" />
 
         <ImageView
             android:id="@+id/btnMyLocation"
@@ -318,11 +331,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Lokasi saya" />
 
-        <View
-            android:layout_width="28dp"
-            android:layout_height="1dp"
-            android:layout_gravity="center_horizontal"
-            android:background="@color/hairline" />
+        <View android:layout_width="28dp" android:layout_height="1dp" android:layout_gravity="center_horizontal" android:background="@color/hairline" />
 
         <ImageView
             android:id="@+id/btnCompassLock"
@@ -334,11 +343,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Kunci arah utara" />
 
-        <View
-            android:layout_width="28dp"
-            android:layout_height="1dp"
-            android:layout_gravity="center_horizontal"
-            android:background="@color/hairline" />
+        <View android:layout_width="28dp" android:layout_height="1dp" android:layout_gravity="center_horizontal" android:background="@color/hairline" />
 
         <ImageView
             android:id="@+id/btnSettings"
@@ -350,11 +355,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Pengaturan" />
 
-        <View
-            android:layout_width="28dp"
-            android:layout_height="1dp"
-            android:layout_gravity="center_horizontal"
-            android:background="@color/hairline" />
+        <View android:layout_width="28dp" android:layout_height="1dp" android:layout_gravity="center_horizontal" android:background="@color/hairline" />
 
         <ImageView
             android:id="@+id/btnGuide"
@@ -367,7 +368,7 @@
             android:contentDescription="Panduan" />
     </LinearLayout>
 
-    <!-- BOTTOM OVERLAY CONTAINER -->
+    <!-- BOTTOM OVERLAY -->
     <LinearLayout
         android:id="@+id/bottomOverlay"
         android:layout_width="match_parent"
@@ -375,34 +376,305 @@
         android:layout_gravity="bottom"
         android:orientation="vertical">
 
-        <!-- A. IDLE STATUS PILL -->
+        <!-- A. IDLE SHEET: a real place to start from -->
         <LinearLayout
             android:id="@+id/idleBottomBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginBottom="12dp"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="13dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_floating_card"
-            android:elevation="6dp">
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="14dp"
+            android:background="@drawable/bg_bottom_sheet"
+            android:elevation="12dp">
 
             <View
-                android:layout_width="9dp"
-                android:layout_height="9dp"
-                android:background="@drawable/bg_status_dot" />
+                android:layout_width="44dp"
+                android:layout_height="5dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_drag_handle" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:src="@drawable/ic_topo_motif"
+                    android:scaleType="centerCrop"
+                    android:alpha="0.85"
+                    android:contentDescription="@null" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mau ke mana hari ini?"
+                            android:textColor="@color/ink"
+                            android:textSize="22sp"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Tempat tersimpan, POI terdekat, atau tekan lama peta."
+                            android:textColor="@color/sage"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_compass_rose"
+                        android:tint="@color/route_green"
+                        android:contentDescription="@null" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Saved place tiles -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/tileHome"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_tile"
+                    android:elevation="2dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_home"
+                        android:tint="@color/route_green"
+                        android:background="@drawable/bg_disc_green"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Rumah"
+                        android:textColor="@color/ink"
+                        android:textSize="14.5sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/tvTileHomeSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Ketuk untuk atur"
+                        android:textColor="@color/sage"
+                        android:textSize="11.5sp"
+                        android:maxLines="1"
+                        android:ellipsize="end" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tileWork"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_tile"
+                    android:elevation="2dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_work"
+                        android:tint="@color/olive"
+                        android:background="@drawable/bg_disc_olive"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Kantor"
+                        android:textColor="@color/ink"
+                        android:textSize="14.5sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/tvTileWorkSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Ketuk untuk atur"
+                        android:textColor="@color/sage"
+                        android:textSize="11.5sp"
+                        android:maxLines="1"
+                        android:ellipsize="end" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tileFavs"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_tile"
+                    android:elevation="2dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_star"
+                        android:tint="@color/signal_deep"
+                        android:background="@drawable/bg_disc_orange"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Favorit"
+                        android:textColor="@color/ink"
+                        android:textSize="14.5sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/tvTileFavsSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Tempat simpanan"
+                        android:textColor="@color/sage"
+                        android:textSize="11.5sp"
+                        android:maxLines="1"
+                        android:ellipsize="end" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/tvIdleStatus"
-                android:layout_width="0dp"
+                style="@style/AmazfitText_LabelCaps"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="10dp"
-                android:text="Menunggu jam • Tekan lama peta atau cari tujuan"
-                android:textColor="@color/sage"
-                android:textSize="13sp" />
+                android:layout_marginTop="14dp"
+                android:text="DI SEKITAR SINI" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/poiFuel"
+                        style="@style/AmazfitText_Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:paddingHorizontal="14dp"
+                        android:text="SPBU"
+                        android:drawableStart="@drawable/ic_fuel"
+                        android:drawableTint="@color/signal_deep"
+                        android:background="@drawable/bg_poi_chip" />
+
+                    <TextView
+                        android:id="@+id/poiMosque"
+                        style="@style/AmazfitText_Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="8dp"
+                        android:paddingHorizontal="14dp"
+                        android:text="Masjid"
+                        android:drawableStart="@drawable/ic_mosque"
+                        android:drawableTint="@color/route_green"
+                        android:background="@drawable/bg_poi_chip" />
+
+                    <TextView
+                        android:id="@+id/poiCafe"
+                        style="@style/AmazfitText_Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="8dp"
+                        android:paddingHorizontal="14dp"
+                        android:text="Kafe"
+                        android:drawableStart="@drawable/ic_cafe"
+                        android:drawableTint="@color/amber"
+                        android:background="@drawable/bg_poi_chip" />
+
+                    <TextView
+                        android:id="@+id/poiWorkshop"
+                        style="@style/AmazfitText_Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="8dp"
+                        android:paddingHorizontal="14dp"
+                        android:text="Bengkel"
+                        android:drawableStart="@drawable/ic_wrench"
+                        android:drawableTint="@color/olive"
+                        android:background="@drawable/bg_poi_chip" />
+
+                    <TextView
+                        android:id="@+id/poiClinic"
+                        style="@style/AmazfitText_Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="8dp"
+                        android:paddingHorizontal="14dp"
+                        android:text="Klinik / RS"
+                        android:drawableStart="@drawable/ic_medical"
+                        android:drawableTint="@color/danger"
+                        android:background="@drawable/bg_poi_chip" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <View
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/bg_status_dot" />
+
+                <TextView
+                    android:id="@+id/tvIdleStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="Menunggu jam • Tekan lama peta atau cari tujuan"
+                    android:textColor="@color/sage"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- B. ROUTE PREVIEW SHEET -->
@@ -422,51 +694,75 @@
                 android:layout_width="44dp"
                 android:layout_height="5dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="14dp"
                 android:background="@drawable/bg_drag_handle" />
 
-            <LinearLayout
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:id="@+id/tvPreviewTitle"
-                    style="@style/AmazfitText_Title"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Tujuan"
-                    android:maxLines="1"
-                    android:ellipsize="end" />
+                android:layout_marginTop="4dp">
 
                 <ImageView
-                    android:id="@+id/btnSavePlace"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_star_outline"
-                    android:tint="@color/sage"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Simpan tempat" />
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:src="@drawable/ic_topo_motif"
+                    android:scaleType="centerCrop"
+                    android:alpha="0.7"
+                    android:contentDescription="@null" />
 
-                <ImageView
-                    android:id="@+id/btnClosePreview"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_close"
-                    android:tint="@color/sage"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Tutup pratinjau rute" />
-            </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-            <!-- 6 Vehicle Mode Selector Chips (Scrollable) -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/AmazfitText_LabelCaps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TUJUAN" />
+
+                        <TextView
+                            android:id="@+id/tvPreviewTitle"
+                            style="@style/AmazfitText_Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Tujuan"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/btnSavePlace"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_star_outline"
+                        android:tint="@color/sage"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Simpan tempat" />
+
+                    <ImageView
+                        android:id="@+id/btnClosePreview"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_close"
+                        android:tint="@color/sage"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Tutup pratinjau rute" />
+                </LinearLayout>
+            </FrameLayout>
+
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:scrollbars="none">
 
                 <LinearLayout
@@ -474,83 +770,19 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/chipCar"
-                        style="@style/AmazfitText_Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="44dp"
-                        android:paddingHorizontal="14dp"
-                        android:text="Mobil"
-                        android:drawableStart="@drawable/ic_car"
-                        android:drawableTint="@color/ink"
-                        android:background="@drawable/bg_chip_idle_ripple" />
-
-                    <TextView
-                        android:id="@+id/chipMotor"
-                        style="@style/AmazfitText_Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="44dp"
-                        android:layout_marginStart="8dp"
-                        android:paddingHorizontal="14dp"
-                        android:text="Motor"
-                        android:drawableStart="@drawable/ic_motorcycle"
-                        android:drawableTint="@color/ink"
-                        android:background="@drawable/bg_chip_idle_ripple" />
-
-                    <TextView
-                        android:id="@+id/chipBike"
-                        style="@style/AmazfitText_Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="44dp"
-                        android:layout_marginStart="8dp"
-                        android:paddingHorizontal="14dp"
-                        android:text="Sepeda"
-                        android:drawableStart="@drawable/ic_bike"
-                        android:drawableTint="@color/ink"
-                        android:background="@drawable/bg_chip_idle_ripple" />
-
-                    <TextView
-                        android:id="@+id/chipWalk"
-                        style="@style/AmazfitText_Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="44dp"
-                        android:layout_marginStart="8dp"
-                        android:paddingHorizontal="14dp"
-                        android:text="Jalan"
-                        android:drawableStart="@drawable/ic_walk"
-                        android:drawableTint="@color/ink"
-                        android:background="@drawable/bg_chip_idle_ripple" />
-
-                    <TextView
-                        android:id="@+id/chipHike"
-                        style="@style/AmazfitText_Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="44dp"
-                        android:layout_marginStart="8dp"
-                        android:paddingHorizontal="14dp"
-                        android:text="Hike"
-                        android:drawableStart="@drawable/ic_mountain"
-                        android:drawableTint="@color/ink"
-                        android:background="@drawable/bg_chip_idle_ripple" />
-
-                    <TextView
-                        android:id="@+id/chipBus"
-                        style="@style/AmazfitText_Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="44dp"
-                        android:layout_marginStart="8dp"
-                        android:paddingHorizontal="14dp"
-                        android:text="Bus"
-                        android:drawableStart="@drawable/ic_bus"
-                        android:drawableTint="@color/ink"
-                        android:background="@drawable/bg_chip_idle_ripple" />
+                    <TextView android:id="@+id/chipCar" style="@style/AmazfitText_Chip" android:layout_width="wrap_content" android:layout_height="48dp" android:paddingHorizontal="16dp" android:text="Mobil" android:drawableStart="@drawable/ic_car" android:drawableTint="@color/ink" android:background="@drawable/bg_chip_idle_ripple" />
+                    <TextView android:id="@+id/chipMotor" style="@style/AmazfitText_Chip" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" android:paddingHorizontal="16dp" android:text="Motor" android:drawableStart="@drawable/ic_motorcycle" android:drawableTint="@color/ink" android:background="@drawable/bg_chip_idle_ripple" />
+                    <TextView android:id="@+id/chipBike" style="@style/AmazfitText_Chip" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" android:paddingHorizontal="16dp" android:text="Sepeda" android:drawableStart="@drawable/ic_bike" android:drawableTint="@color/ink" android:background="@drawable/bg_chip_idle_ripple" />
+                    <TextView android:id="@+id/chipWalk" style="@style/AmazfitText_Chip" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" android:paddingHorizontal="16dp" android:text="Jalan" android:drawableStart="@drawable/ic_walk" android:drawableTint="@color/ink" android:background="@drawable/bg_chip_idle_ripple" />
+                    <TextView android:id="@+id/chipHike" style="@style/AmazfitText_Chip" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" android:paddingHorizontal="16dp" android:text="Hike" android:drawableStart="@drawable/ic_mountain" android:drawableTint="@color/ink" android:background="@drawable/bg_chip_idle_ripple" />
+                    <TextView android:id="@+id/chipBus" style="@style/AmazfitText_Chip" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" android:paddingHorizontal="16dp" android:text="Bus" android:drawableStart="@drawable/ic_bus" android:drawableTint="@color/ink" android:background="@drawable/bg_chip_idle_ripple" />
                 </LinearLayout>
             </HorizontalScrollView>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
@@ -576,27 +808,80 @@
                 style="@style/AmazfitText_Summary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Menghitung rute..." />
+                android:layout_marginTop="6dp"
+                android:text="Menghitung rute..."
+                android:fontFeatureSettings="tnum" />
+
+            <!-- Stat blocks: duration / distance / arrival -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="76dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_stat_block">
+
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_clock" android:tint="@color/route_green" android:contentDescription="@null" />
+                    <TextView android:id="@+id/tvStatTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="—" android:textColor="@color/ink" android:textSize="16sp" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" android:maxLines="1" android:ellipsize="end" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Durasi" android:textColor="@color/sage" android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="76dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_stat_block">
+
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_route" android:tint="@color/signal_deep" android:contentDescription="@null" />
+                    <TextView android:id="@+id/tvStatDist" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="—" android:textColor="@color/ink" android:textSize="16sp" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" android:maxLines="1" android:ellipsize="end" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jarak" android:textColor="@color/sage" android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="76dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_stat_block">
+
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_flag" android:tint="@color/olive" android:contentDescription="@null" />
+                    <TextView android:id="@+id/tvStatArrival" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="—" android:textColor="@color/ink" android:textSize="16sp" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" android:maxLines="1" android:ellipsize="end" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tiba" android:textColor="@color/sage" android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvPreviewNote"
                 style="@style/AmazfitText_Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="10dp"
                 android:text="Siap dikirim ke Amazfit &amp; Huawei Watch" />
 
             <TextView
                 android:id="@+id/tvPreviewWeather"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="6dp"
                 android:textColor="@color/amber"
                 android:textSize="12.5sp"
+                android:drawableStart="@drawable/ic_cloud_sun"
+                android:drawableTint="@color/amber"
+                android:drawablePadding="7dp"
+                android:gravity="center_vertical"
                 android:visibility="gone" />
 
-            <!-- Touring Planner Tools: + Singgah (Multi-Stop) &amp; Ekspor GPX -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -607,7 +892,7 @@
                     android:id="@+id/btnAddStop"
                     style="@style/AmazfitText_Chip"
                     android:layout_width="0dp"
-                    android:layout_height="44dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:text="Singgah (0)"
                     android:drawableStart="@drawable/ic_plus"
@@ -618,7 +903,7 @@
                     android:id="@+id/btnExportGpx"
                     style="@style/AmazfitText_Chip"
                     android:layout_width="0dp"
-                    android:layout_height="44dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
                     android:text="Ekspor GPX"
@@ -627,16 +912,15 @@
                     android:background="@drawable/bg_btn_quiet" />
             </LinearLayout>
 
-            <!-- Primary CTA, then secondary actions -->
             <Button
                 android:id="@+id/btnStartNav"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="58dp"
                 android:layout_marginTop="14dp"
                 android:text="Mulai navigasi"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:textSize="16.5sp"
                 android:fontFamily="sans-serif-medium"
                 android:drawableStart="@drawable/ic_play"
                 android:drawableTint="#FFFFFF"
@@ -683,7 +967,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- C. ACTIVE NAVIGATION BOTTOM BAR -->
+        <!-- C. ACTIVE NAVIGATION BOTTOM BAR with speed instrument -->
         <LinearLayout
             android:id="@+id/activeNavBottomBar"
             android:layout_width="match_parent"
@@ -703,10 +987,44 @@
                 android:gravity="center_vertical">
 
                 <LinearLayout
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_stat_block">
+
+                    <TextView
+                        android:id="@+id/tvSpeedValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/ink"
+                        android:textSize="30sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:fontFeatureSettings="tnum"
+                        android:includeFontPadding="false" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="km/j"
+                        android:textColor="@color/sage"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif-medium" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:layout_marginStart="16dp"
                     android:orientation="vertical">
+
+                    <TextView
+                        style="@style/AmazfitText_LabelCaps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="SISA PERJALANAN" />
 
                     <TextView
                         android:id="@+id/tvActiveEta"
@@ -714,29 +1032,36 @@
                         android:layout_height="wrap_content"
                         android:text="18 mnt (14,2 km)"
                         android:textColor="@color/route_green"
-                        android:textSize="23sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="24sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:fontFeatureSettings="tnum" />
 
                     <TextView
                         android:id="@+id/tvActiveMeta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Tiba 20:15 • 0 km/j"
+                        android:text="Tiba 20:15"
                         android:textColor="@color/sage"
                         android:textSize="13sp" />
                 </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/btnHeadingBack"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:layout_marginEnd="10dp"
-                    android:paddingHorizontal="16dp"
-                    android:text="Balik"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:text="Balik arah"
                     android:textAllCaps="false"
                     android:textColor="@color/route_green"
-                    android:textSize="14sp"
+                    android:textSize="14.5sp"
                     android:fontFamily="sans-serif-medium"
                     android:drawableStart="@drawable/ic_return"
                     android:drawableTint="@color/route_green"
@@ -745,13 +1070,14 @@
 
                 <Button
                     android:id="@+id/btnStopNav"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:paddingHorizontal="18dp"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
                     android:text="Akhiri"
                     android:textAllCaps="false"
                     android:textColor="@color/danger"
-                    android:textSize="14sp"
+                    android:textSize="14.5sp"
                     android:fontFamily="sans-serif-medium"
                     android:background="@drawable/bg_btn_danger" />
             </LinearLayout>

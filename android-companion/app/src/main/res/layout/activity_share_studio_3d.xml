@@ -6,10 +6,22 @@
     android:background="@color/ivory_warm"
     android:fitsSystemWindows="true">
 
-    <!-- Top Header -->
+    <!-- Top Header over topographic motif -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:src="@drawable/ic_topo_motif"
+            android:scaleType="centerCrop"
+            android:alpha="0.8"
+            android:contentDescription="@null" />
+
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="64dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingHorizontal="14dp">
@@ -36,8 +48,8 @@
                 android:layout_height="wrap_content"
                 android:text="Studio Share 3D"
                 android:textColor="@color/ink"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textSize="20sp"
+                android:fontFamily="sans-serif-medium" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -47,6 +59,7 @@
                 android:textSize="12.5sp" />
         </LinearLayout>
     </LinearLayout>
+    </FrameLayout>
 
     <!-- Live 9:16 Interactive Share Card Preview -->
     <FrameLayout

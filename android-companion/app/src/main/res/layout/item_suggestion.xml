@@ -10,10 +10,12 @@
     android:background="?android:attr/selectableItemBackground">
 
     <ImageView
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="9dp"
         android:src="@drawable/ic_pin"
         android:tint="@color/route_green"
+        android:background="@drawable/bg_disc_green"
         android:contentDescription="@null" />
 
     <LinearLayout
@@ -51,6 +53,7 @@
         android:layout_marginStart="10dp"
         android:textColor="@color/route_green"
         android:textSize="12.5sp"
-        android:fontFamily="sans-serif-medium" />
+        android:fontFamily="sans-serif-medium"
+        android:fontFeatureSettings="tnum" />
 
 </LinearLayout>
