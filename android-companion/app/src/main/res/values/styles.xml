@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Text.Title">
+    <style name="AmazfitText_Title">
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textSize">20sp</item>
         <item name="android:textColor">@color/ink</item>
     </style>
-    <style name="Text.Summary">
+    <style name="AmazfitText_Summary">
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textSize">22sp</item>
         <item name="android:textColor">@color/route_green</item>
     </style>
-    <style name="Text.Body">
+    <style name="AmazfitText_Body">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/ink</item>
     </style>
-    <style name="Text.Caption">
+    <style name="AmazfitText_Caption">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:textSize">12.5sp</item>
         <item name="android:textColor">@color/sage</item>
     </style>
-    <style name="Text.Chip">
+    <style name="AmazfitText_Chip">
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/ink</item>
         <item name="android:gravity">center</item>
         <item name="android:drawablePadding">6dp</item>
     </style>
-    <style name="Text.LabelCaps">
+    <style name="AmazfitText_LabelCaps">
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textSize">11sp</item>
         <item name="android:letterSpacing">0.08</item>

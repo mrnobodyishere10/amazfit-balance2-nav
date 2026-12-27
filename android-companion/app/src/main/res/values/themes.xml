@@ -28,11 +28,5 @@
         <item name="colorSurface">@color/ivory</item>
         <item name="colorOnSurface">@color/ink</item>
         <item name="colorPrimary">@color/route_green</item>
-        <item name="shapeAppearanceMedium">@style/Shape.AmazfitNav.Dialog</item>
-    </style>
-
-    <style name="Shape.AmazfitNav.Dialog" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">24dp</item>
     </style>
 </resources>

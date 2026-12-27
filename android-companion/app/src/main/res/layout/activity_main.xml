@@ -112,7 +112,7 @@
 
                 <TextView
                     android:id="@+id/btnQuickHome"
-                    style="@style/Text.Chip"
+                    style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
                     android:paddingHorizontal="14dp"
@@ -124,7 +124,7 @@
 
                 <TextView
                     android:id="@+id/btnQuickWork"
-                    style="@style/Text.Chip"
+                    style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
                     android:layout_marginStart="8dp"
@@ -137,7 +137,7 @@
 
                 <TextView
                     android:id="@+id/btnQuickFavs"
-                    style="@style/Text.Chip"
+                    style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
                     android:layout_marginStart="8dp"
@@ -150,7 +150,7 @@
 
                 <TextView
                     android:id="@+id/btnImportGpx"
-                    style="@style/Text.Chip"
+                    style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
                     android:layout_marginStart="8dp"
@@ -163,7 +163,7 @@
 
                 <TextView
                     android:id="@+id/btnQuickPoi"
-                    style="@style/Text.Chip"
+                    style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
                     android:layout_marginStart="8dp"
@@ -176,7 +176,7 @@
 
                 <TextView
                     android:id="@+id/btnRecordTrip"
-                    style="@style/Text.Chip"
+                    style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
                     android:layout_marginStart="8dp"
@@ -190,7 +190,7 @@
 
                 <TextView
                     android:id="@+id/btnTripHistory"
-                    style="@style/Text.Chip"
+                    style="@style/AmazfitText_Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
                     android:layout_marginStart="8dp"
@@ -433,7 +433,7 @@
 
                 <TextView
                     android:id="@+id/tvPreviewTitle"
-                    style="@style/Text.Title"
+                    style="@style/AmazfitText_Title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -476,7 +476,7 @@
 
                     <TextView
                         android:id="@+id/chipCar"
-                        style="@style/Text.Chip"
+                        style="@style/AmazfitText_Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="44dp"
                         android:paddingHorizontal="14dp"
@@ -487,7 +487,7 @@
 
                     <TextView
                         android:id="@+id/chipMotor"
-                        style="@style/Text.Chip"
+                        style="@style/AmazfitText_Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="44dp"
                         android:layout_marginStart="8dp"
@@ -499,7 +499,7 @@
 
                     <TextView
                         android:id="@+id/chipBike"
-                        style="@style/Text.Chip"
+                        style="@style/AmazfitText_Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="44dp"
                         android:layout_marginStart="8dp"
@@ -511,7 +511,7 @@
 
                     <TextView
                         android:id="@+id/chipWalk"
-                        style="@style/Text.Chip"
+                        style="@style/AmazfitText_Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="44dp"
                         android:layout_marginStart="8dp"
@@ -523,7 +523,7 @@
 
                     <TextView
                         android:id="@+id/chipHike"
-                        style="@style/Text.Chip"
+                        style="@style/AmazfitText_Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="44dp"
                         android:layout_marginStart="8dp"
@@ -535,7 +535,7 @@
 
                     <TextView
                         android:id="@+id/chipBus"
-                        style="@style/Text.Chip"
+                        style="@style/AmazfitText_Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="44dp"
                         android:layout_marginStart="8dp"
@@ -573,7 +573,7 @@
 
             <TextView
                 android:id="@+id/tvPreviewSummary"
-                style="@style/Text.Summary"
+                style="@style/AmazfitText_Summary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -581,7 +581,7 @@
 
             <TextView
                 android:id="@+id/tvPreviewNote"
-                style="@style/Text.Caption"
+                style="@style/AmazfitText_Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
@@ -605,7 +605,7 @@
 
                 <TextView
                     android:id="@+id/btnAddStop"
-                    style="@style/Text.Chip"
+                    style="@style/AmazfitText_Chip"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_weight="1"
@@ -616,7 +616,7 @@
 
                 <TextView
                     android:id="@+id/btnExportGpx"
-                    style="@style/Text.Chip"
+                    style="@style/AmazfitText_Chip"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_weight="1"
