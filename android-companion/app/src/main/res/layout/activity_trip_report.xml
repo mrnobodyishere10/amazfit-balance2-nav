@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#0B1220"
+    android:background="@color/ivory_warm"
     android:fitsSystemWindows="true">
 
     <!-- Top 46%: Interactive 3D Isometric Terrain Viewport -->
@@ -26,20 +26,20 @@
             android:paddingHorizontal="14dp"
             android:paddingTop="10dp">
 
-            <TextView
+            <ImageView
                 android:id="@+id/btnReportBack"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:gravity="center"
-                android:text="←"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:background="@drawable/bg_pill_dark" />
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="11dp"
+                android:src="@drawable/ic_arrow_back"
+                android:tint="@color/ink"
+                android:background="@drawable/bg_pill_dark"
+                android:elevation="4dp"
+                android:contentDescription="Kembali" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="34dp"
+                android:layout_height="44dp"
                 android:layout_marginStart="10dp"
                 android:orientation="horizontal"
                 android:padding="3dp"
@@ -52,7 +52,7 @@
                     android:paddingHorizontal="12dp"
                     android:gravity="center"
                     android:text="2D"
-                    android:textColor="#94A3B8"
+                    android:textColor="@color/sage"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -63,7 +63,7 @@
                     android:paddingHorizontal="12dp"
                     android:gravity="center"
                     android:text="3D"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/ivory"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     android:background="@drawable/bg_pill_orange" />
@@ -77,11 +77,14 @@
             <TextView
                 android:id="@+id/btnReset360"
                 android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:paddingHorizontal="12dp"
+                android:layout_height="44dp"
+                android:paddingHorizontal="14dp"
                 android:gravity="center"
-                android:text="↻ 360°"
-                android:textColor="#E2E8F0"
+                android:text="360°"
+                android:drawableStart="@drawable/ic_refresh"
+                android:drawableTint="@color/route_green"
+                android:drawablePadding="6dp"
+                android:textColor="@color/ink"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_pill_dark" />
@@ -100,10 +103,13 @@
             <TextView
                 android:id="@+id/btnFlyover3D"
                 android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:paddingHorizontal="16dp"
+                android:layout_height="48dp"
+                android:paddingHorizontal="18dp"
                 android:gravity="center"
-                android:text="▶ Flyover 3D"
+                android:text="Flyover 3D"
+                android:drawableStart="@drawable/ic_play"
+                android:drawableTint="#FFFFFF"
+                android:drawablePadding="7dp"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -116,24 +122,24 @@
 
             <TextView
                 android:id="@+id/btnZoomOut3D"
-                android:layout_width="34dp"
-                android:layout_height="34dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:gravity="center"
                 android:text="−"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:textColor="@color/ink"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_pill_dark" />
 
             <TextView
                 android:id="@+id/btnZoomIn3D"
-                android:layout_width="34dp"
-                android:layout_height="34dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_marginStart="6dp"
                 android:gravity="center"
                 android:text="+"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:textColor="@color/ink"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_pill_dark" />
         </LinearLayout>
@@ -145,8 +151,9 @@
         android:layout_height="0dp"
         android:layout_weight="0.54"
         android:orientation="vertical"
-        android:background="#111827"
-        android:paddingHorizontal="16dp"
+        android:background="@drawable/bg_bottom_sheet"
+        android:elevation="10dp"
+        android:paddingHorizontal="18dp"
         android:paddingTop="12dp"
         android:paddingBottom="12dp">
 
@@ -168,8 +175,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Touring Puncak Bromo"
-                    android:textColor="#FFFFFF"
-                    android:textSize="19sp"
+                    android:textColor="@color/ink"
+                    android:textSize="20sp"
                     android:textStyle="bold"
                     android:maxLines="1"
                     android:ellipsize="end" />
@@ -180,18 +187,21 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="Motor • 18.4 km • Selesai"
-                    android:textColor="#94A3B8"
+                    android:textColor="@color/sage"
                     android:textSize="12sp" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/btnEditTitle"
                 android:layout_width="wrap_content"
-                android:layout_height="32dp"
+                android:layout_height="44dp"
                 android:paddingHorizontal="10dp"
                 android:gravity="center"
-                android:text="✏️ Ubah"
-                android:textColor="#CBD5E1"
+                android:text="Ubah"
+                android:drawableStart="@drawable/ic_edit"
+                android:drawableTint="@color/route_green"
+                android:drawablePadding="5dp"
+                android:textColor="@color/ink"
                 android:textSize="11sp"
                 android:background="@drawable/bg_pill_dark" />
         </LinearLayout>
@@ -206,11 +216,14 @@
             <TextView
                 android:id="@+id/tabInteractive"
                 android:layout_width="0dp"
-                android:layout_height="34dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="📈 Interaktif"
-                android:textColor="#FFFFFF"
+                android:text="Interaktif"
+                android:drawableStart="@drawable/ic_chart"
+                android:drawableTint="@color/ivory"
+                android:drawablePadding="6dp"
+                android:textColor="@color/ivory"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_pill_orange" />
@@ -218,12 +231,15 @@
             <TextView
                 android:id="@+id/tabSplits"
                 android:layout_width="0dp"
-                android:layout_height="34dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
-                android:text="📊 Splits/KM"
-                android:textColor="#94A3B8"
+                android:text="Splits/KM"
+                android:drawableStart="@drawable/ic_list"
+                android:drawableTint="@color/sage"
+                android:drawablePadding="6dp"
+                android:textColor="@color/sage"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_pill_dark" />
@@ -231,12 +247,15 @@
             <TextView
                 android:id="@+id/tabBadges"
                 android:layout_width="0dp"
-                android:layout_height="34dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
-                android:text="🏆 Badge"
-                android:textColor="#94A3B8"
+                android:text="Badge"
+                android:drawableStart="@drawable/ic_trophy"
+                android:drawableTint="@color/sage"
+                android:drawablePadding="6dp"
+                android:textColor="@color/sage"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_pill_dark" />
@@ -285,8 +304,9 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="JARAK"
-                                android:textColor="#94A3B8"
-                                android:textSize="10sp"
+                                android:textColor="@color/sage"
+                                android:textSize="11sp"
+                                android:letterSpacing="0.08"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -295,8 +315,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="18.4 km"
-                                android:textColor="#FFFFFF"
-                                android:textSize="16sp"
+                                android:textColor="@color/ink"
+                                android:textSize="17sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -313,8 +333,9 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="ELEVASI NANJAK"
-                                android:textColor="#94A3B8"
-                                android:textSize="10sp"
+                                android:textColor="@color/sage"
+                                android:textSize="11sp"
+                                android:letterSpacing="0.08"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -323,8 +344,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="+842 m"
-                                android:textColor="#FF7043"
-                                android:textSize="16sp"
+                                android:textColor="@color/signal_deep"
+                                android:textSize="17sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </LinearLayout>
@@ -347,8 +368,9 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="DURASI (GERAK)"
-                                android:textColor="#94A3B8"
-                                android:textSize="10sp"
+                                android:textColor="@color/sage"
+                                android:textSize="11sp"
+                                android:letterSpacing="0.08"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -357,8 +379,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="47m 12s"
-                                android:textColor="#FFFFFF"
-                                android:textSize="16sp"
+                                android:textColor="@color/ink"
+                                android:textSize="17sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -375,8 +397,9 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="KECEPATAN MAKS"
-                                android:textColor="#94A3B8"
-                                android:textSize="10sp"
+                                android:textColor="@color/sage"
+                                android:textSize="11sp"
+                                android:letterSpacing="0.08"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -385,8 +408,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="68 km/j"
-                                android:textColor="#00E5FF"
-                                android:textSize="16sp"
+                                android:textColor="@color/route_green"
+                                android:textSize="17sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </LinearLayout>
@@ -420,10 +443,13 @@
             <TextView
                 android:id="@+id/btnOpenShareStudio"
                 android:layout_width="0dp"
-                android:layout_height="46dp"
+                android:layout_height="52dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="✨ Studio Share 3D"
+                android:text="Studio Share 3D"
+                android:drawableStart="@drawable/ic_share"
+                android:drawableTint="#FFFFFF"
+                android:drawablePadding="7dp"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -432,12 +458,15 @@
             <TextView
                 android:id="@+id/btnExportReportGpx"
                 android:layout_width="wrap_content"
-                android:layout_height="46dp"
+                android:layout_height="52dp"
                 android:layout_marginStart="10dp"
                 android:paddingHorizontal="18dp"
                 android:gravity="center"
-                android:text="💾 GPX"
-                android:textColor="#E2E8F0"
+                android:text="GPX"
+                android:drawableStart="@drawable/ic_export"
+                android:drawableTint="@color/route_green"
+                android:drawablePadding="6dp"
+                android:textColor="@color/ink"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_report_card" />

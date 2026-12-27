@@ -261,32 +261,32 @@ object TripHistoryManager {
         if (record.maxElevationM > 50.0) {
             badges.add(
                 TripBadge(
-                    icon = "🏔️",
+                    icon = "",
                     title = "Puncak Tertinggi",
                     value = "${record.maxElevationM.roundToInt()} mdpl",
                     subtitle = "Rentang ${record.minElevationM.roundToInt()}–${record.maxElevationM.roundToInt()} m",
-                    accentColorHex = "#FF7043"
+                    accentColorHex = "#D94F14"
                 )
             )
         }
         badges.add(
             TripBadge(
-                icon = "⚡",
+                icon = "",
                 title = "Top Speed",
                 value = "${record.maxSpeedKmh} km/j",
                 subtitle = String.format("Rata-rata %.1f km/j", record.avgSpeedKmh),
-                accentColorHex = "#00E5FF"
+                accentColorHex = "#0E5B43"
             )
         )
         if (record.climbMeters > 10 || record.maxGradientPct > 2) {
             val gradLabel = if (record.maxGradientPct > 0) "${record.maxGradientPct}% Curam" else "+${record.climbMeters} m"
             badges.add(
                 TripBadge(
-                    icon = "🔥",
+                    icon = "",
                     title = "Tanjakan Tercuram",
                     value = gradLabel,
                     subtitle = "Total nanjak +${record.climbMeters} m • Turun -${record.descentMeters} m",
-                    accentColorHex = "#FFB300"
+                    accentColorHex = "#B7791F"
                 )
             )
         }
@@ -297,11 +297,11 @@ object TripHistoryManager {
         }
         badges.add(
             TripBadge(
-                icon = "⏱️",
+                icon = "",
                 title = "Efisiensi Gerak",
                 value = "$efficiencyPct%",
                 subtitle = "Bergerak ${formatCompactDuration(record.movingSeconds)} dari ${formatCompactDuration(record.durationSeconds)}",
-                accentColorHex = "#00E676"
+                accentColorHex = "#2E7D5B"
             )
         )
         return badges

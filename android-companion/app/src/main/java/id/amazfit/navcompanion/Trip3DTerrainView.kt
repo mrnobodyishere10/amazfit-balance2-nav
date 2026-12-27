@@ -167,7 +167,7 @@ class Trip3DTerrainView @JvmOverloads constructor(
         typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
     }
     private val subTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#CBD5E1")
+        color = Color.parseColor("#EDE6D6")
         typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
     }
     private val tooltipBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -175,7 +175,7 @@ class Trip3DTerrainView @JvmOverloads constructor(
         style = Paint.Style.FILL
     }
     private val tooltipBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#6638BDF8")
+        color = Color.parseColor("#6635A37C")
         style = Paint.Style.STROKE
         strokeWidth = 2f
     }
@@ -319,10 +319,10 @@ class Trip3DTerrainView @JvmOverloads constructor(
                 0.0
             }
             colors[i] = when {
-                gradPct >= 7.5 -> Color.parseColor("#FF5252")
-                gradPct >= 3.5 -> Color.parseColor("#FF9100")
-                gradPct >= 1.2 -> Color.parseColor("#FFD740")
-                else -> Color.parseColor("#00E5FF")
+                gradPct >= 7.5 -> Color.parseColor("#C62828")
+                gradPct >= 3.5 -> Color.parseColor("#E85D1F")
+                gradPct >= 1.2 -> Color.parseColor("#D9A441")
+                else -> Color.parseColor("#35A37C")
             }
         }
 
@@ -508,8 +508,8 @@ class Trip3DTerrainView @JvmOverloads constructor(
         }
 
         // 7. START & FINISH 3D Pins
-        drawPin(canvas, routeProj.first(), groundProj.first(), "START", Color.parseColor("#00E676"), densityScale)
-        drawPin(canvas, routeProj.last(), groundProj.last(), "FINISH", Color.parseColor("#FF6D00"), densityScale)
+        drawPin(canvas, routeProj.first(), groundProj.first(), "START", Color.parseColor("#35A37C"), densityScale)
+        drawPin(canvas, routeProj.last(), groundProj.last(), "FINISH", Color.parseColor("#E85D1F"), densityScale)
 
         // 8. Selected Scrubber Dot & Floating Glass Tooltip (only in interactive report mode)
         if (showTooltip && !isExport && selectedIndex in routeProj.indices) {
@@ -525,7 +525,7 @@ class Trip3DTerrainView @JvmOverloads constructor(
             canvas.drawCircle(sp.sx, sp.sy, 11f * densityScale, pinPaint)
             pinPaint.color = Color.WHITE
             canvas.drawCircle(sp.sx, sp.sy, 5.5f * densityScale, pinPaint)
-            pinPaint.color = Color.parseColor("#FF6D00")
+            pinPaint.color = Color.parseColor("#E85D1F")
             canvas.drawCircle(sp.sx, sp.sy, 3.2f * densityScale, pinPaint)
 
             // Floating tooltip
@@ -627,7 +627,7 @@ class Trip3DTerrainView @JvmOverloads constructor(
 
         val isNeon = visualTheme == TerrainVisualTheme.NEON_GRID
         wirePaint.strokeWidth = (if (isNeon) 1.25f else 0.9f) * densityScale
-        wirePaint.color = if (isNeon) Color.parseColor("#5500E5FF") else Color.parseColor("#384E6884")
+        wirePaint.color = if (isNeon) Color.parseColor("#5535A37C") else Color.parseColor("#384E6884")
 
         for (c in cells) {
             val gx = c.gx
@@ -713,7 +713,7 @@ class Trip3DTerrainView @JvmOverloads constructor(
                 }
                 tmpPath.close()
                 canvas.drawPath(tmpPath, skirtPaint)
-                wirePaint.color = Color.parseColor("#5538BDF8")
+                wirePaint.color = Color.parseColor("#5535A37C")
                 canvas.drawPath(tmpPath, wirePaint)
             }
         }
@@ -790,7 +790,7 @@ class Trip3DTerrainView @JvmOverloads constructor(
         // Brand watermark on right
         subTextPaint.textAlign = Paint.Align.RIGHT
         subTextPaint.textSize = 11f * ds
-        subTextPaint.color = Color.parseColor("#94A3B8")
+        subTextPaint.color = Color.parseColor("#A8B8AC")
         canvas.drawText("Amazfit Nav 3D", w - pad, baseY - 65f * ds, subTextPaint)
 
         // 4 crisp metric columns
@@ -814,12 +814,12 @@ class Trip3DTerrainView @JvmOverloads constructor(
             val x = pad + i * colW
             textPaint.textAlign = Paint.Align.LEFT
             textPaint.textSize = 15.5f * ds
-            textPaint.color = if (i == 0) Color.parseColor("#FF7043") else Color.WHITE
+            textPaint.color = if (i == 0) Color.parseColor("#E85D1F") else Color.WHITE
             canvas.drawText(items[i].first, x, baseY - 22f * ds, textPaint)
 
             subTextPaint.textAlign = Paint.Align.LEFT
             subTextPaint.textSize = 9.5f * ds
-            subTextPaint.color = Color.parseColor("#94A3B8")
+            subTextPaint.color = Color.parseColor("#A8B8AC")
             canvas.drawText(items[i].second, x, baseY - 6f * ds, subTextPaint)
         }
     }

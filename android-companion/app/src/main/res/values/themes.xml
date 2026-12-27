@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light ivory theme so dialogs, switches, checkboxes and buttons inherit the palette. -->
+    <style name="Theme.AmazfitNav" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/route_green</item>
+        <item name="colorOnPrimary">@color/ivory</item>
+        <item name="colorPrimaryContainer">@color/ivory_dim</item>
+        <item name="colorOnPrimaryContainer">@color/route_green_deep</item>
+        <item name="colorSecondary">@color/signal_deep</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSurface">@color/ivory</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/ivory_warm</item>
+        <item name="colorOnSurfaceVariant">@color/sage</item>
+        <item name="colorOutline">@color/hairline</item>
+        <item name="colorError">@color/danger</item>
+        <item name="android:windowBackground">@color/ivory_warm</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/ivory</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.AmazfitNav.Dialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.AmazfitNav.Dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.AmazfitNav.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/ivory</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorPrimary">@color/route_green</item>
+        <item name="shapeAppearanceMedium">@style/Shape.AmazfitNav.Dialog</item>
+    </style>
+
+    <style name="Shape.AmazfitNav.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+</resources>

@@ -2,25 +2,34 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:minHeight="56dp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingHorizontal="14dp"
-    android:paddingVertical="11dp"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="10dp"
     android:background="?android:attr/selectableItemBackground">
+
+    <ImageView
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/ic_pin"
+        android:tint="@color/route_green"
+        android:contentDescription="@null" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:layout_marginStart="12dp"
         android:orientation="vertical">
 
         <TextView
             android:id="@+id/tvPlaceName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/ink"
             android:textSize="15sp"
-            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:ellipsize="end" />
 
@@ -28,8 +37,9 @@
             android:id="@+id/tvPlaceSub"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#9FB3C8"
-            android:textSize="12sp"
+            android:layout_marginTop="1dp"
+            android:textColor="@color/sage"
+            android:textSize="12.5sp"
             android:maxLines="1"
             android:ellipsize="end" />
     </LinearLayout>
@@ -38,9 +48,9 @@
         android:id="@+id/tvPlaceDist"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:textColor="#00E5FF"
-        android:textSize="12sp"
-        android:textStyle="bold" />
+        android:layout_marginStart="10dp"
+        android:textColor="@color/route_green"
+        android:textSize="12.5sp"
+        android:fontFamily="sans-serif-medium" />
 
 </LinearLayout>

@@ -132,19 +132,24 @@ class ShareStudio3DActivity : AppCompatActivity() {
         for ((t, btn) in map) {
             val active = t == theme
             btn.setBackgroundResource(if (active) R.drawable.bg_pill_orange else R.drawable.bg_pill_dark)
-            btn.setTextColor(if (active) Color.WHITE else Color.parseColor("#CBD5E1"))
+            val btnColor = if (active) Color.parseColor("#FFFBF2") else Color.parseColor("#5C6B62")
+            btn.setTextColor(btnColor)
+            btn.compoundDrawableTintList = android.content.res.ColorStateList.valueOf(btnColor)
         }
     }
 
     private fun updateChipsUI() {
-        chipToggle3D.text = if (show3D) "✓ Sudut 3D" else "Sudut 2D"
-        chipToggle3D.setTextColor(if (show3D) Color.parseColor("#FF8A65") else Color.parseColor("#94A3B8"))
+        chipToggle3D.text = if (show3D) "Sudut 3D" else "Sudut 2D"
+        chipToggle3D.setTextColor(if (show3D) Color.parseColor("#0E5B43") else Color.parseColor("#5C6B62"))
+        chipToggle3D.compoundDrawableTintList = android.content.res.ColorStateList.valueOf(Color.parseColor(if (show3D) "#0E5B43" else "#C9BFA9"))
 
-        chipToggleCurtain.text = if (showCurtain) "✓ Tirai Elevasi" else "Tirai Elevasi"
-        chipToggleCurtain.setTextColor(if (showCurtain) Color.parseColor("#FF8A65") else Color.parseColor("#94A3B8"))
+        chipToggleCurtain.text = if (showCurtain) "Tirai Elevasi" else "Tirai Elevasi"
+        chipToggleCurtain.setTextColor(if (showCurtain) Color.parseColor("#0E5B43") else Color.parseColor("#5C6B62"))
+        chipToggleCurtain.compoundDrawableTintList = android.content.res.ColorStateList.valueOf(Color.parseColor(if (showCurtain) "#0E5B43" else "#C9BFA9"))
 
-        chipToggleStats.text = if (showStats) "✓ Stats" else "Stats"
-        chipToggleStats.setTextColor(if (showStats) Color.parseColor("#FF8A65") else Color.parseColor("#94A3B8"))
+        chipToggleStats.text = if (showStats) "Stats" else "Stats"
+        chipToggleStats.setTextColor(if (showStats) Color.parseColor("#0E5B43") else Color.parseColor("#5C6B62"))
+        chipToggleStats.compoundDrawableTintList = android.content.res.ColorStateList.valueOf(Color.parseColor(if (showStats) "#0E5B43" else "#C9BFA9"))
     }
 
     private fun loadSampledPhoto(uri: Uri) {
@@ -230,7 +235,7 @@ class ShareStudio3DActivity : AppCompatActivity() {
                 val shareIntent = Intent(Intent.ACTION_SEND).apply {
                     type = "image/png"
                     putExtra(Intent.EXTRA_STREAM, outUri)
-                    putExtra(Intent.EXTRA_TEXT, "Rekaman perjalanan 3D via Amazfit Nav 🧭🏔️")
+                    putExtra(Intent.EXTRA_TEXT, "Rekaman perjalanan 3D via Amazfit Nav")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 try {

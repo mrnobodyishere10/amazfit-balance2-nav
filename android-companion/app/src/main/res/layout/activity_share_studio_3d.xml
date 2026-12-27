@@ -3,27 +3,26 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#0B1220"
+    android:background="@color/ivory_warm"
     android:fitsSystemWindows="true">
 
     <!-- Top Header -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="52dp"
+        android:layout_height="60dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingHorizontal="14dp">
 
-        <TextView
+        <ImageView
             android:id="@+id/btnStudioBack"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:gravity="center"
-            android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:background="@drawable/bg_pill_dark" />
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="11dp"
+            android:src="@drawable/ic_arrow_back"
+            android:tint="@color/ink"
+            android:background="@drawable/bg_pill_dark"
+            android:contentDescription="Kembali" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -36,16 +35,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Studio Share 3D"
-                android:textColor="#FFFFFF"
-                android:textSize="17sp"
+                android:textColor="@color/ink"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Geser gambar untuk atur sudut 3D"
-                android:textColor="#94A3B8"
-                android:textSize="11sp" />
+                android:textColor="@color/sage"
+                android:textSize="12.5sp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -75,8 +74,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#111827"
-        android:paddingHorizontal="16dp"
+        android:background="@drawable/bg_bottom_sheet"
+        android:elevation="10dp"
+        android:paddingHorizontal="18dp"
         android:paddingTop="14dp"
         android:paddingBottom="16dp">
 
@@ -84,7 +84,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="TEMA TAMPILAN"
-            android:textColor="#94A3B8"
+            android:letterSpacing="0.08"
+            android:textColor="@color/sage"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -98,11 +99,14 @@
             <TextView
                 android:id="@+id/btnThemeDiorama"
                 android:layout_width="0dp"
-                android:layout_height="36dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="🏔️ 3D Diorama"
-                android:textColor="#FFFFFF"
+                android:text="3D Diorama"
+                android:drawableStart="@drawable/ic_mountain"
+                android:drawableTint="@color/ivory"
+                android:drawablePadding="6dp"
+                android:textColor="@color/ivory"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_pill_orange" />
@@ -110,12 +114,15 @@
             <TextView
                 android:id="@+id/btnThemePhoto"
                 android:layout_width="0dp"
-                android:layout_height="36dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
-                android:text="📷 Foto + 3D"
-                android:textColor="#CBD5E1"
+                android:text="Foto + 3D"
+                android:drawableStart="@drawable/ic_camera"
+                android:drawableTint="@color/sage"
+                android:drawablePadding="6dp"
+                android:textColor="@color/ink"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_pill_dark" />
@@ -123,12 +130,15 @@
             <TextView
                 android:id="@+id/btnThemeNeon"
                 android:layout_width="0dp"
-                android:layout_height="36dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
-                android:text="🌌 Neon Grid"
-                android:textColor="#CBD5E1"
+                android:text="Neon Grid"
+                android:drawableStart="@drawable/ic_grid"
+                android:drawableTint="@color/sage"
+                android:drawablePadding="6dp"
+                android:textColor="@color/ink"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_pill_dark" />
@@ -144,35 +154,44 @@
             <TextView
                 android:id="@+id/chipToggle3D"
                 android:layout_width="0dp"
-                android:layout_height="34dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="✓ Sudut 3D"
-                android:textColor="#FFFFFF"
+                android:text="Sudut 3D"
+                android:drawableStart="@drawable/ic_check"
+                android:drawableTint="@color/route_green"
+                android:drawablePadding="5dp"
+                android:textColor="@color/ink"
                 android:textSize="12sp"
                 android:background="@drawable/bg_report_card" />
 
             <TextView
                 android:id="@+id/chipToggleCurtain"
                 android:layout_width="0dp"
-                android:layout_height="34dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
-                android:text="✓ Tirai Elevasi"
-                android:textColor="#FFFFFF"
+                android:text="Tirai Elevasi"
+                android:drawableStart="@drawable/ic_check"
+                android:drawableTint="@color/route_green"
+                android:drawablePadding="5dp"
+                android:textColor="@color/ink"
                 android:textSize="12sp"
                 android:background="@drawable/bg_report_card" />
 
             <TextView
                 android:id="@+id/chipToggleStats"
                 android:layout_width="0dp"
-                android:layout_height="34dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
-                android:text="✓ Stats"
-                android:textColor="#FFFFFF"
+                android:text="Stats"
+                android:drawableStart="@drawable/ic_check"
+                android:drawableTint="@color/route_green"
+                android:drawablePadding="5dp"
+                android:textColor="@color/ink"
                 android:textSize="12sp"
                 android:background="@drawable/bg_report_card" />
         </LinearLayout>
@@ -181,11 +200,14 @@
         <TextView
             android:id="@+id/btnPickGalleryPhoto"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="48dp"
             android:layout_marginTop="10dp"
             android:gravity="center"
-            android:text="🖼️ Pilih / Ganti Foto Galeri"
-            android:textColor="#E2E8F0"
+            android:text="Pilih / Ganti Foto Galeri"
+            android:drawableStart="@drawable/ic_image"
+            android:drawableTint="@color/route_green"
+            android:drawablePadding="7dp"
+            android:textColor="@color/ink"
             android:textSize="13sp"
             android:textStyle="bold"
             android:background="@drawable/bg_report_card" />
@@ -194,10 +216,13 @@
         <TextView
             android:id="@+id/btnShareCardNow"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="10dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="12dp"
             android:gravity="center"
-            android:text="🚀 Bagikan ke WA / IG Story"
+            android:text="Bagikan ke WA / IG Story"
+            android:drawableStart="@drawable/ic_share"
+            android:drawableTint="#FFFFFF"
+            android:drawablePadding="7dp"
             android:textColor="#FFFFFF"
             android:textSize="15sp"
             android:textStyle="bold"

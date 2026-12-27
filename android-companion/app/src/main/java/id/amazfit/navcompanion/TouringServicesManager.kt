@@ -13,11 +13,11 @@ import java.util.TimeZone
 import kotlin.math.roundToInt
 
 enum class PoiCategory(val label: String, val icon: String, val overpassFilter: String) {
-    FUEL("SPBU / Bensin", "⛽", """nwr["amenity"="fuel"]"""),
-    MOSQUE("Masjid / Musholla", "🕌", """nwr["amenity"="place_of_worship"]["religion"="muslim"]"""),
-    CAFE("Rest Area / Kafe", "☕", """nwr["amenity"~"cafe|restaurant|fast_food"]"""),
-    WORKSHOP("Bengkel Motor/Sepeda", "🔧", """nwr["shop"~"motorcycle|car_repair|bicycle"]"""),
-    CLINIC("Klinik / RS / Apotek", "🏥", """nwr["amenity"~"hospital|clinic|pharmacy"]""")
+    FUEL("SPBU / Bensin", "", """nwr["amenity"="fuel"]"""),
+    MOSQUE("Masjid / Musholla", "", """nwr["amenity"="place_of_worship"]["religion"="muslim"]"""),
+    CAFE("Rest Area / Kafe", "", """nwr["amenity"~"cafe|restaurant|fast_food"]"""),
+    WORKSHOP("Bengkel Motor/Sepeda", "", """nwr["shop"~"motorcycle|car_repair|bicycle"]"""),
+    CLINIC("Klinik / RS / Apotek", "", """nwr["amenity"~"hospital|clinic|pharmacy"]""")
 }
 
 data class NearbyPoi(
@@ -85,8 +85,8 @@ object TouringServicesManager {
             }
 
             if (temp.isNaN()) return null
-            val (icon, desc) = weatherCodeInfo(code)
-            String.format(Locale.US, "%s %.0f°C %s • Hujan %d%% • Angin %d km/j", icon, temp, desc, rainPct, wind)
+            val (_, desc) = weatherCodeInfo(code)
+            String.format(Locale.US, "%.0f°C %s • Hujan %d%% • Angin %d km/j", temp, desc, rainPct, wind)
         } catch (_: Exception) {
             null
         } finally {
@@ -95,14 +95,14 @@ object TouringServicesManager {
     }
 
     private fun weatherCodeInfo(code: Int): Pair<String, String> = when (code) {
-        0 -> "☀️" to "Cerah"
-        1, 2 -> "🌤️" to "Cerah Berawan"
-        3 -> "☁️" to "Berawan"
-        45, 48 -> "🌫️" to "Berkabut"
-        51, 53, 55, 61, 63, 80, 81 -> "🌧️" to "Hujan"
-        65, 82 -> "⛈️" to "Hujan Lebat"
-        95, 96, 99 -> "⛈️" to "Badai Petir"
-        else -> "⛅" to "Berawan"
+        0 -> "" to "Cerah"
+        1, 2 -> "" to "Cerah Berawan"
+        3 -> "" to "Berawan"
+        45, 48 -> "" to "Berkabut"
+        51, 53, 55, 61, 63, 80, 81 -> "" to "Hujan"
+        65, 82 -> "" to "Hujan Lebat"
+        95, 96, 99 -> "" to "Badai Petir"
+        else -> "" to "Berawan"
     }
 
     fun searchNearbyPois(center: GeoPoint, category: PoiCategory, radiusM: Int = 3500): List<NearbyPoi> {

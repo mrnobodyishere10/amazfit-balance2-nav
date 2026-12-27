@@ -43,34 +43,34 @@ class TripInteractiveChartView @JvmOverloads constructor(
     var onScrubIndexChanged: ((Int) -> Unit)? = null
 
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#1F2937")
+        color = Color.parseColor("#FFF6E9")
         strokeWidth = 1.5f
     }
     private val eleFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val eleLinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#FF7043")
+        color = Color.parseColor("#E85D1F")
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
     private val spdLinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#00E5FF")
+        color = Color.parseColor("#0E5B43")
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
     private val needlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#CCFFFFFF")
+        color = Color.parseColor("#E7DCC8")
         style = Paint.Style.STROKE
         pathEffect = DashPathEffect(floatArrayOf(8f, 6f), 0f)
     }
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#94A3B8")
+        color = Color.parseColor("#5C6B62")
         typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
     }
     private val pillBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#E61E293B")
+        color = Color.parseColor("#F3EAD8")
     }
     private val pillTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
@@ -169,12 +169,12 @@ class TripInteractiveChartView @JvmOverloads constructor(
 
             val eleVal = (maxEle - (maxEle - minEle) * frac).roundToInt()
             labelPaint.textAlign = Paint.Align.RIGHT
-            labelPaint.color = Color.parseColor("#FF8A65")
+            labelPaint.color = Color.parseColor("#D94F14")
             canvas.drawText("${eleVal}m", leftPad - 5f * ds, y + 3f * ds, labelPaint)
 
             val spdVal = (maxSpd * (1f - frac)).roundToInt()
             labelPaint.textAlign = Paint.Align.LEFT
-            labelPaint.color = Color.parseColor("#4DD0E1")
+            labelPaint.color = Color.parseColor("#2E7D5B")
             canvas.drawText("$spdVal", leftPad + chartW + 5f * ds, y + 3f * ds, labelPaint)
         }
 
@@ -205,8 +205,8 @@ class TripInteractiveChartView @JvmOverloads constructor(
 
         eleFillPaint.shader = LinearGradient(
             0f, topPad, 0f, bottomY,
-            Color.parseColor("#88FF7043"),
-            Color.parseColor("#08FF7043"),
+            Color.parseColor("#88E85D1F"),
+            Color.parseColor("#08E85D1F"),
             Shader.TileMode.CLAMP
         )
         canvas.drawPath(eleFillPath, eleFillPaint)
@@ -218,7 +218,7 @@ class TripInteractiveChartView @JvmOverloads constructor(
         canvas.drawPath(spdPath, spdLinePaint)
 
         // Bottom distance labels
-        labelPaint.color = Color.parseColor("#94A3B8")
+        labelPaint.color = Color.parseColor("#5C6B62")
         labelPaint.textAlign = Paint.Align.LEFT
         canvas.drawText("0 km", leftPad, height - 4f * ds, labelPaint)
         val totalKm = cumKm.lastOrNull() ?: 0f
@@ -237,12 +237,12 @@ class TripInteractiveChartView @JvmOverloads constructor(
             // Dots
             dotPaint.color = Color.WHITE
             canvas.drawCircle(sx, ey, 5.2f * ds, dotPaint)
-            dotPaint.color = Color.parseColor("#FF7043")
+            dotPaint.color = Color.parseColor("#E85D1F")
             canvas.drawCircle(sx, ey, 3.2f * ds, dotPaint)
 
             dotPaint.color = Color.WHITE
             canvas.drawCircle(sx, sy, 4.8f * ds, dotPaint)
-            dotPaint.color = Color.parseColor("#00E5FF")
+            dotPaint.color = Color.parseColor("#0E5B43")
             canvas.drawCircle(sx, sy, 2.8f * ds, dotPaint)
 
             // Compact top scrub pill

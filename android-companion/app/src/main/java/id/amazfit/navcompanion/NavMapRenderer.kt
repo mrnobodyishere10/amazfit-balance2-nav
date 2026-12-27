@@ -381,9 +381,9 @@ object NavMapRenderer {
                 val routePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     style = Paint.Style.STROKE
                     color = when {
-                        trailMode && darkMode -> Color.parseColor("#2196F3")
-                        darkMode -> Color.parseColor("#00E5FF")
-                        else -> Color.parseColor("#1A73E8")
+                        trailMode && darkMode -> Color.parseColor("#35A37C")
+                        darkMode -> Color.parseColor("#35A37C")
+                        else -> Color.parseColor("#E85D1F")
                     }
                     strokeWidth = 8.5f
                     strokeCap = Paint.Cap.ROUND
@@ -401,7 +401,7 @@ object NavMapRenderer {
                 }
                 val wpFill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     style = Paint.Style.FILL
-                    color = Color.parseColor("#00E676")
+                    color = Color.parseColor("#35A37C")
                 }
                 for (wp in waypoints) {
                     val (wx, wy) = latLonToWorldPx(wp.location.latitude, wp.location.longitude, z)
@@ -418,13 +418,13 @@ object NavMapRenderer {
 
             val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
-                color = if (trailMode) Color.parseColor("#332196F3")
-                else if (darkMode) Color.parseColor("#5500E5FF")
-                else Color.parseColor("#441A73E8")
+                color = if (trailMode) Color.parseColor("#3335A37C")
+                else if (darkMode) Color.parseColor("#5535A37C")
+                else Color.parseColor("#44E85D1F")
             }
             val markerFill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
-                color = if (trailMode) Color.WHITE else Color.parseColor("#00E676")
+                color = if (trailMode) Color.WHITE else Color.parseColor("#35A37C")
             }
             val markerStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE

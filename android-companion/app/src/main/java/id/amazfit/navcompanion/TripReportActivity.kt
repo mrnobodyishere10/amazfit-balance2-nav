@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -58,7 +59,7 @@ class TripReportActivity : AppCompatActivity() {
             contentResolver.openOutputStream(uri)?.use { out ->
                 out.write(xml.toByteArray(Charsets.UTF_8))
             }
-            Toast.makeText(this, "✅ File .gpx berhasil disimpan!", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "File .gpx berhasil disimpan!", Toast.LENGTH_LONG).show()
         } catch (_: Exception) {
             Toast.makeText(this, "Gagal menyimpan file .gpx", Toast.LENGTH_SHORT).show()
         }
@@ -149,7 +150,8 @@ class TripReportActivity : AppCompatActivity() {
             interactiveChartView.selectedIndex = idx
         }
         terrain3DView.onFlyoverStateChanged = { running ->
-            btnFlyover3D.text = if (running) "⏸ Pause 3D" else "▶ Flyover 3D"
+            btnFlyover3D.text = if (running) "Pause 3D" else "Flyover 3D"
+        btnFlyover3D.setCompoundDrawablesWithIntrinsicBounds(if (running) R.drawable.ic_pause else R.drawable.ic_play, 0, 0, 0)
         }
 
         // 3 Tabs
@@ -215,14 +217,14 @@ class TripReportActivity : AppCompatActivity() {
     private fun update2D3DToggle(is3D: Boolean) {
         if (is3D) {
             btnMode3D.setBackgroundResource(R.drawable.bg_pill_orange)
-            btnMode3D.setTextColor(Color.WHITE)
+            btnMode3D.setTextColor(Color.parseColor("#FFFBF2"))
             btnMode2D.background = null
-            btnMode2D.setTextColor(Color.parseColor("#94A3B8"))
+            btnMode2D.setTextColor(Color.parseColor("#5C6B62"))
         } else {
             btnMode2D.setBackgroundResource(R.drawable.bg_pill_orange)
-            btnMode2D.setTextColor(Color.WHITE)
+            btnMode2D.setTextColor(Color.parseColor("#FFFBF2"))
             btnMode3D.background = null
-            btnMode3D.setTextColor(Color.parseColor("#94A3B8"))
+            btnMode3D.setTextColor(Color.parseColor("#5C6B62"))
         }
     }
 
@@ -232,7 +234,9 @@ class TripReportActivity : AppCompatActivity() {
         for (i in tabs.indices) {
             val active = i == index
             tabs[i].setBackgroundResource(if (active) R.drawable.bg_pill_orange else R.drawable.bg_pill_dark)
-            tabs[i].setTextColor(if (active) Color.WHITE else Color.parseColor("#94A3B8"))
+            val tabColor = if (active) Color.parseColor("#FFFBF2") else Color.parseColor("#5C6B62")
+            tabs[i].setTextColor(tabColor)
+            tabs[i].compoundDrawableTintList = android.content.res.ColorStateList.valueOf(tabColor)
             panels[i].visibility = if (active) View.VISIBLE else View.GONE
         }
     }
@@ -244,7 +248,7 @@ class TripReportActivity : AppCompatActivity() {
         if (splits.isEmpty()) {
             val tv = TextView(this).apply {
                 text = "Belum ada data split per kilometer."
-                setTextColor(Color.parseColor("#94A3B8"))
+                setTextColor(Color.parseColor("#5C6B62"))
                 setPadding(0, (16 * ds).roundToInt(), 0, (16 * ds).roundToInt())
             }
             panelSplits.addView(tv)
@@ -264,7 +268,7 @@ class TripReportActivity : AppCompatActivity() {
             }
             val tvKm = TextView(this).apply {
                 text = "KM ${s.kmIndex}"
-                setTextColor(Color.WHITE)
+                setTextColor(Color.parseColor("#1B2420"))
                 textSize = 13f
                 setTypeface(null, Typeface.BOLD)
                 layoutParams = LinearLayout.LayoutParams((54 * ds).roundToInt(), LinearLayout.LayoutParams.WRAP_CONTENT)
@@ -277,19 +281,19 @@ class TripReportActivity : AppCompatActivity() {
             }
             val tvMeta = TextView(this).apply {
                 text = String.format(Locale.US, "%.1f km/j • %s • +%d m", s.avgSpeedKmh, TripHistoryManager.formatCompactDuration(s.durationSeconds), s.climbMeters)
-                setTextColor(Color.parseColor("#CBD5E1"))
+                setTextColor(Color.parseColor("#5C6B62"))
                 textSize = 11.5f
             }
             val barTrack = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
-                setBackgroundColor(Color.parseColor("#1E293B"))
+                setBackgroundColor(Color.parseColor("#E7DCC8"))
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (6 * ds).roundToInt()).apply {
                     topMargin = (5 * ds).roundToInt()
                 }
             }
             val ratio = (s.avgSpeedKmh / maxSpd).toFloat().coerceIn(0.08f, 1f)
             val barFill = View(this).apply {
-                setBackgroundColor(if (s.climbMeters >= 35) Color.parseColor("#FF7043") else Color.parseColor("#00E5FF"))
+                setBackgroundColor(if (s.climbMeters >= 35) Color.parseColor("#E85D1F") else Color.parseColor("#0E5B43"))
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, ratio)
             }
             val barRest = View(this).apply {
@@ -321,10 +325,11 @@ class TripReportActivity : AppCompatActivity() {
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { bottomMargin = (8 * ds).roundToInt() }
             }
-            val tvIcon = TextView(this).apply {
-                text = b.icon
-                textSize = 24f
-                layoutParams = LinearLayout.LayoutParams((42 * ds).roundToInt(), LinearLayout.LayoutParams.WRAP_CONTENT)
+            val tvIcon = ImageView(this).apply {
+                setImageResource(R.drawable.ic_trophy)
+                setColorFilter(Color.parseColor(b.accentColorHex))
+                setPadding(0, 0, (12 * ds).roundToInt(), 0)
+                layoutParams = LinearLayout.LayoutParams((42 * ds).roundToInt(), (30 * ds).roundToInt())
             }
             val col = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -332,13 +337,13 @@ class TripReportActivity : AppCompatActivity() {
             }
             val tvTitle = TextView(this).apply {
                 text = b.title
-                setTextColor(Color.parseColor("#94A3B8"))
+                setTextColor(Color.parseColor("#1B2420"))
                 textSize = 11.5f
                 setTypeface(null, Typeface.BOLD)
             }
             val tvSub = TextView(this).apply {
                 text = b.subtitle
-                setTextColor(Color.parseColor("#CBD5E1"))
+                setTextColor(Color.parseColor("#5C6B62"))
                 textSize = 11.5f
             }
             col.addView(tvTitle)

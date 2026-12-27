@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warm ivory instrument palette: 3 core + 1 accent. See docs/DESIGN-UI.md -->
+    <color name="ivory">#FFFBF2</color>
+    <color name="ivory_warm">#FFF6E9</color>
+    <color name="ivory_dim">#F3EAD8</color>
+    <color name="ink">#1B2420</color>
+    <color name="route_green">#0E5B43</color>
+    <color name="route_green_deep">#0A4634</color>
+    <color name="signal_orange">#E85D1F</color>
+    <color name="signal_deep">#D94F14</color>
+    <color name="sage">#5C6B62</color>
+    <color name="hairline">#E7DCC8</color>
+    <color name="danger">#C62828</color>
+    <color name="amber">#B7791F</color>
+    <color name="on_green">#FFFBF2</color>
+    <color name="on_green_dim">#C9D8CE</color>
+    <color name="scrim_ink">#331B2420</color>
+</resources>
